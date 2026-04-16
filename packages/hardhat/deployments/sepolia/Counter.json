@@ -1,0 +1,137 @@
+{
+  "address": "0xcE27f613942689B7764eef91F6456Ffcb2C4C464",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "CounterUnderflow",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotOwner",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "actor",
+          "type": "address"
+        }
+      ],
+      "name": "CounterChanged",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "decrementCounter",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getCounter",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "incrementCounter",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "resetCounter",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xcf7c593046246229a170f4bf631d537c94bb0d05011a2d605c445ca61d05df1a",
+  "receipt": {
+    "to": null,
+    "from": "0xC624e170CA2F6c1a6795389558063531C1471452",
+    "contractAddress": "0xcE27f613942689B7764eef91F6456Ffcb2C4C464",
+    "transactionIndex": 135,
+    "gasUsed": "181274",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x921fb67ebe1da3c405275a79c817f70215f610582472d3239232ad6446cd5ef6",
+    "transactionHash": "0xcf7c593046246229a170f4bf631d537c94bb0d05011a2d605c445ca61d05df1a",
+    "logs": [],
+    "blockNumber": 10668013,
+    "cumulativeGasUsed": "26069891",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "4f440a21ddf4ac6dd5b5d14d493dcae6",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"CounterUnderflow\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotOwner\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"actor\",\"type\":\"address\"}],\"name\":\"CounterChanged\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"decrementCounter\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getCounter\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"incrementCounter\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"resetCounter\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/Counter.sol\":\"Counter\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/Counter.sol\":{\"content\":\"// SPDX-License-Identifier: UNLICENSED\\r\\npragma solidity ^0.8.13;\\r\\n\\r\\ncontract Counter {\\r\\n    address public immutable owner;\\r\\n    uint256 private counter = 0;\\r\\n\\r\\n    error NotOwner();\\r\\n    error CounterUnderflow();\\r\\n\\r\\n    event CounterChanged(uint256 newValue, address indexed actor);\\r\\n\\r\\n    constructor() {\\r\\n        owner = msg.sender;\\r\\n    }\\r\\n\\r\\n    modifier onlyOwner() {\\r\\n        if (msg.sender != owner) {\\r\\n            revert NotOwner();\\r\\n        }\\r\\n        _;\\r\\n    }\\r\\n\\r\\n    function getCounter() public view returns (uint256) {\\r\\n        return counter;\\r\\n    }\\r\\n\\r\\n    function incrementCounter() public {\\r\\n        counter++;\\r\\n        emit CounterChanged(counter, msg.sender);\\r\\n    }\\r\\n\\r\\n    function decrementCounter() public {\\r\\n        if (counter == 0) {\\r\\n            revert CounterUnderflow();\\r\\n        }\\r\\n        counter--;\\r\\n        emit CounterChanged(counter, msg.sender);\\r\\n    }\\r\\n\\r\\n    function resetCounter() public onlyOwner {\\r\\n        counter = 0;\\r\\n        emit CounterChanged(counter, msg.sender);\\r\\n    }\\r\\n}\",\"keccak256\":\"0xdedc4558038fb597219467cc500dcc482f4ae6f244d99d6e65824bcef4ca127f\",\"license\":\"UNLICENSED\"}},\"version\":1}",
+  "bytecode": "0x60a060405260008055348015601357600080fd5b5033608052608051610248610039600039600081816081015261012501526102486000f3fe608060405234801561001057600080fd5b50600436106100575760003560e01c80635b34b9661461005c5780638ada066e146100665780638da5cb5b1461007c578063dbdf7fce146100bb578063f5c5ad83146100c3575b600080fd5b6100646100cb565b005b6000546040519081526020015b60405180910390f35b6100a37f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b039091168152602001610073565b61006461011a565b61006461019a565b6000805490806100da836101e2565b909155505060005460405190815233907fa0e2d152c0e292afeb54356a83198ea2d5de4fbc6e932155f681bed044c39302906020015b60405180910390a2565b336001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001614610163576040516330cd747160e01b815260040160405180910390fd5b600080805560405190815233907fa0e2d152c0e292afeb54356a83198ea2d5de4fbc6e932155f681bed044c3930290602001610110565b6000546000036101bd576040516367ee3c0360e11b815260040160405180910390fd5b6000805490806100da836101fb565b634e487b7160e01b600052601160045260246000fd5b6000600182016101f4576101f46101cc565b5060010190565b60008161020a5761020a6101cc565b50600019019056fea2646970667358221220dcbf8baa3eedf227f0ab5721b4f617ed762934ede14a21a148321bcef80f59be64736f6c634300081e0033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100575760003560e01c80635b34b9661461005c5780638ada066e146100665780638da5cb5b1461007c578063dbdf7fce146100bb578063f5c5ad83146100c3575b600080fd5b6100646100cb565b005b6000546040519081526020015b60405180910390f35b6100a37f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b039091168152602001610073565b61006461011a565b61006461019a565b6000805490806100da836101e2565b909155505060005460405190815233907fa0e2d152c0e292afeb54356a83198ea2d5de4fbc6e932155f681bed044c39302906020015b60405180910390a2565b336001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001614610163576040516330cd747160e01b815260040160405180910390fd5b600080805560405190815233907fa0e2d152c0e292afeb54356a83198ea2d5de4fbc6e932155f681bed044c3930290602001610110565b6000546000036101bd576040516367ee3c0360e11b815260040160405180910390fd5b6000805490806100da836101fb565b634e487b7160e01b600052601160045260246000fd5b6000600182016101f4576101f46101cc565b5060010190565b60008161020a5761020a6101cc565b50600019019056fea2646970667358221220dcbf8baa3eedf227f0ab5721b4f617ed762934ede14a21a148321bcef80f59be64736f6c634300081e0033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 6,
+        "contract": "contracts/Counter.sol:Counter",
+        "label": "counter",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_uint256"
+      }
+    ],
+    "types": {
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
